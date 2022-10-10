@@ -4,7 +4,7 @@
 ![image](https://user-images.githubusercontent.com/82621923/194941252-a3974667-c168-47c7-b577-b0f4c0013171.png)
 ### Then search for _PlatformIO_ and click to install.
 ![image](https://user-images.githubusercontent.com/82621923/194941383-12eb12a9-c067-41cf-b62a-a7db0d36e910.png)
-### Afther installed, you musto to see a new icon on your left.
+### After installed, you musto to see a new icon on your left.
 ![image](https://user-images.githubusercontent.com/82621923/194941755-5eb04e44-4a29-4e23-8f8d-44322be882c0.png)
 ### Click on the icon, then go to _PIO Home > Open_.
 ![image](https://user-images.githubusercontent.com/82621923/194942401-644e2ef9-022a-486e-ab45-31f8c12da7b3.png)
