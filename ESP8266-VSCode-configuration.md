@@ -16,7 +16,7 @@
 ![image](https://user-images.githubusercontent.com/82621923/194943000-b6f2b48e-d9ee-45c4-b197-86b1205264ab.png)
 ### On the new tab, click on _Basic > src > main.cpp_
 ![image](https://user-images.githubusercontent.com/82621923/194943281-0edbb495-28c6-462c-9552-8380d4c595f2.png)
-### On the bottonbar, you must to see the buttons to complile and upload to arduino commandas.
+### On the bottonbar, you must to see the buttons to complile and upload to arduino commands.
 ![image](https://user-images.githubusercontent.com/82621923/194943594-969e08cd-2109-4b16-9648-002c6a2a3212.png)
 
 ### Enjoy!
