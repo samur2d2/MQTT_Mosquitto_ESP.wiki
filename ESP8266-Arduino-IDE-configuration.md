@@ -1,4 +1,4 @@
-## To use the ESP on Arduino IDE, you gonna need install a new ESP Package. Follow the steps below:
+## To use the ESP on Arduino IDE, you will need to install a new ESP Package. Follow the steps below:
 
 ### 1. Open your Arduino IDE application.
 ### 2. Go to File > Preferences (CTRL + ,).
@@ -10,13 +10,13 @@ For ESP8266, paste "http://arduino.esp8266.com/stable/package_esp8266com_index.j
 
 For ESP32, paste "https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json".
 
-If you want to also add the ESP32 package, just separate them by using a comma.
+If you also want to add the ESP32 package, just separate them by using a comma.
 
 Exemple: esp32, esp8266
 
 ![image](https://user-images.githubusercontent.com/82621923/194939205-8354e099-27d7-455f-984a-7549b276a2f0.png)
 
-If you press the icon on the right, you must to see something like this:
+If you press the icon on the right, you will see something like this:
 
 ![image](https://user-images.githubusercontent.com/82621923/194940014-eb2e5222-9f65-4611-a315-e0daddf4cc52.png)
 
