@@ -1,6 +1,6 @@
 ## To use the ESP on VSCode, you gonna follow the steps below.
 ### 1. Open your _VSCode_ application.
-### 2. In the left bar, select the _Extensions_ icon.
+### 2. On the left bar, select the _Extensions_ icon.
 ![image](https://user-images.githubusercontent.com/82621923/194941252-a3974667-c168-47c7-b577-b0f4c0013171.png)
 ### Then search for _PlatformIO_ and click to install.
 ![image](https://user-images.githubusercontent.com/82621923/194941383-12eb12a9-c067-41cf-b62a-a7db0d36e910.png)
