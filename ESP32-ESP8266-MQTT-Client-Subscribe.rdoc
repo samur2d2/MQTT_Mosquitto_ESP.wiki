@@ -2,9 +2,13 @@
 (full code in the end)
 === Frist, you will need include two librarys:
 
-https://user-images.githubusercontent.com/82621923/194980991-308aa1cd-4434-4764-ab5c-ce7f3a3c0b36.png
+  For ESP32, use:
 
-The _<ESP8266WiFi.h>_ library is for connect your ESP8266 to your Wifi
+https://user-images.githubusercontent.com/82621923/195207939-a35a53a8-8cd9-4ba9-885e-8f1320c9d7b1.png
+
+  For ESP8266, use:
+
+https://user-images.githubusercontent.com/82621923/194980991-308aa1cd-4434-4764-ab5c-ce7f3a3c0b36.png
 
 The _<PubSubClient.h>_ library is to allow you to use the MQTT commands
 
