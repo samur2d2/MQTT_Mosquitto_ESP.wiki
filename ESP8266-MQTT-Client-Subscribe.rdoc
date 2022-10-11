@@ -45,6 +45,8 @@ https://user-images.githubusercontent.com/82621923/194988858-c60b3084-7635-4e98-
 === Connecting to Wifi
 https://user-images.githubusercontent.com/82621923/194985252-48e2f991-05a1-4f5a-8058-46e672ed3144.png
 
+Remember to use the same port that you set to your broker (for mosquitto at windows, use 1883)
+
 Make sure to use a _Serial.begin_ number that matches with your board. (common values: 9600, 115200...)
 
 The _setup_wifi_ line calls the function to establish the wifi connection (there is nothing to change here).
