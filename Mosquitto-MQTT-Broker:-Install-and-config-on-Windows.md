@@ -104,3 +104,4 @@ If it all works, you will see this: a program sending and other receiving
 
 ![image](https://user-images.githubusercontent.com/82621923/195167209-43fa67bf-a6c2-4424-9629-3a2123d450bf.png)
 
+## Broker config with user and password
