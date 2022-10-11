@@ -23,9 +23,56 @@ The following function is publishing a counter every 3 seconds (remember that th
 
 https://user-images.githubusercontent.com/82621923/195002219-463e6b6c-6d95-4ed1-baf4-0908d8869e8c.png
 
-And the loop is very simple to.
+And the loop is very simple too.
+
+https://user-images.githubusercontent.com/82621923/195002345-394a7441-f915-426f-92af-418b20fba4a9.png
+
+== Full Code:
+
+    import time
+    from paho.mqtt import client as mqtt_client
+
+    broker = "your_broker_ipv4_IP"
+    port = 1883
+    topic = "your_topic_name"
+    client_id = "your_client_name"
+    # username = 'emqx'
+    # password = 'public'
+
+    def connect_mqtt():
+        def on_connect(client, userdata, flags, rc):
+            if rc == 0:
+                print("Connected to MQTT Broker!")
+            else:
+                print("Failed to connect, return code %d\n", rc)
+
+        client = mqtt_client.Client(client_id)
+        #client.username_pw_set(username, password)
+        client.on_connect = on_connect
+        client.connect(broker, port)
+        return client
 
 
+    def publish(client):
+        msg_count = 0
+        while True:
+            time.sleep(3)
+            msg = f"{msg_count}"
+            result = client.publish(topic, msg)
+            status = result[0]
+            if status == 0:
+                print(f"Send `{msg}` to topic `{topic}`")
+            else:
+                print(f"Failed to send message to topic {topic}")
+            msg_count += 1
 
-If you
 
+    def run():
+        client = connect_mqtt()
+        client.loop_start()
+        publish(client)
+
+
+    if __name__ == '__main__':
+        run()
+    
