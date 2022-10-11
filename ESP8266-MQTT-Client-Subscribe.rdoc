@@ -25,11 +25,11 @@ To see your local ip, open your terminal and type _ipconfig_ and look for _IPV4_
 
 https://user-images.githubusercontent.com/82621923/194983486-b3de1e5c-e433-4b34-96fb-4b8c194ad5dd.png
 
+Copy this IP address to your _serverIP_ item
+
 You also need to define your subs topics at the begin and copy the defined item in your code, just because its easier to change.
 
-https://user-images.githubusercontent.com/82621923/194989563-f9343b68-c9ab-4e9d-86e2-1e78fd8edfea.png
-
-Copy this IP address to your _serverIP_ item
+https://user-images.githubusercontent.com/82621923/194998923-f6d79b96-8b6d-49af-a605-c4601ed049d7.png
 
 === To a broker with user and password
 
@@ -56,7 +56,7 @@ After connect to Wifi, the code goes to the loop function, which is pretty simpl
 
 The _reconnect_ function only occurs if your ESP and Broker lost their connection.
 
-https://user-images.githubusercontent.com/82621923/194989234-9ba13a74-4ec1-4caf-86f0-7eafefd68a2d.png
+https://user-images.githubusercontent.com/82621923/194999250-aa72e0b4-1af2-4066-b5a1-f886bdc4dabf.png
 
   This code is only for subscribe, so you just need to add the topic that exists instead of _subsLDRValue_.
 
@@ -140,7 +140,7 @@ https://user-images.githubusercontent.com/82621923/194990193-466eef86-4035-49c9-
     client.setServer(serverIP, port);
     client.setCallback(callback);
     setup_wifi();
-    delay(1000);
+    delay(1500);
   }
   //=========================================================================================
   void loop()
