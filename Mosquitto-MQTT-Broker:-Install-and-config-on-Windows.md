@@ -96,9 +96,9 @@ Use the `net start mosquitto` command to start your broker.
 
 ![image](https://user-images.githubusercontent.com/82621923/195166533-f30aca83-ae9b-4bca-8ddc-48e855e07091.png)
 
-Now, go click [here](https://github.com/samur2d2/MQTT_Mosquitto_ESP/wiki/ESP8266-MQTT-Client-Publish) to see how to use a python code as publisher
+Now, go click [here](https://github.com/samur2d2/MQTT_Mosquitto_ESP/wiki/Python-Code-to-Publich-on-Broker) to see how to use a python code as publisher
 
-And click [here](https://github.com/samur2d2/MQTT_Mosquitto_ESP/wiki/ESP8266-MQTT-Client-Subscribe) to see how to use a python code as subscriber
+And click [here](https://github.com/samur2d2/MQTT_Mosquitto_ESP/wiki/Python-Code-to-Subscribe-to-a-Broker) to see how to use a python code as subscriber
 
 If it all works, you will see this: a program sending and other receiving
 
