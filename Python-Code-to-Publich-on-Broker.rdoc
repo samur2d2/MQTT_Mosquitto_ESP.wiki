@@ -1,0 +1,31 @@
+=== First of all, install the library
+Open your terminal and type:
+  pip install paho-mqtt
+Now you can import this library without any issues.
+
+https://user-images.githubusercontent.com/82621923/195000837-f42ac82e-1b3d-4497-a8b9-deb34a04a7ad.png
+
+=== Defines.
+https://user-images.githubusercontent.com/82621923/195000925-9d645185-41bd-4f04-bd09-ef5d406925cf.png
+
+Just insert your broker IP, client name and topic name correctly. The client name need to be UNIQUE.
+
+If your broker has an user and password, you need to set it here. If your broker does'nt has a password (like mine), just ignore this topic.
+
+After set the user and password above, uncomment the line below.
+
+https://user-images.githubusercontent.com/82621923/195001456-e178df3d-2ee3-4f63-8d7c-705eb885e5b5.png
+
+=== Functions.
+There is only two functions on your basic code. One to run the loop and other to publish.
+
+The following function is publishing a counter every 3 seconds (remember that the unit here is SECONDS)
+
+https://user-images.githubusercontent.com/82621923/195002219-463e6b6c-6d95-4ed1-baf4-0908d8869e8c.png
+
+And the loop is very simple to.
+
+
+
+If you
+
