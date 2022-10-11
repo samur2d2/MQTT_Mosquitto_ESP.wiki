@@ -1,0 +1,158 @@
+== Use this code to establish a connection between a ESP8266 and a Mosquitto broker running on Windows SO.
+(full code in the end)
+=== Frist, you will need include two librarys:
+
+https://user-images.githubusercontent.com/82621923/194980991-308aa1cd-4434-4764-ab5c-ce7f3a3c0b36.png
+
+The _<ESP8266WiFi.h>_ library is for connect your ESP8266 to your Wifi
+
+The _<PubSubClient.h>_ library is to allow you to use the MQTT commands
+
+Just to be safety, make sure that both of the libraries are correctly intalled by going to Sketch > Include Library > Manage Libraries (CTRL+Shift+i)
+
+https://user-images.githubusercontent.com/82621923/194981843-0beca3f0-9348-46f9-811b-8d833211ffa7.png
+
+And search for _PubSubClient_. Scroll the page to find _MQTTPubSubClient Generic_.
+
+https://user-images.githubusercontent.com/82621923/194982257-179b82b3-fdbf-43e9-853f-cdc2680f282d.png
+
+=== Defines.
+https://user-images.githubusercontent.com/82621923/194983812-612c7f88-ca2e-4fa2-aa3d-cd8dd72c2962.png
+
+For _mqttClient_, choose a name to represent your ESP. Remember this name because it could not be used in other ESP.
+
+To see your local ip, open your terminal and type _ipconfig_ and look for _IPV4_.
+
+https://user-images.githubusercontent.com/82621923/194983486-b3de1e5c-e433-4b34-96fb-4b8c194ad5dd.png
+
+You also need to define your subs topics at the begin and copy the defined item in your code, just because its easier to change.
+
+https://user-images.githubusercontent.com/82621923/194989563-f9343b68-c9ab-4e9d-86e2-1e78fd8edfea.png
+
+Copy this IP address to your _serverIP_ item
+
+=== To a broker with user and password
+
+  If your broker has an user and password, you need to set it here. If your broker does'nt has a password (like mine), just ignore this topic.
+
+https://user-images.githubusercontent.com/82621923/194988081-c5db57cf-4fe1-4bbd-8f29-585e7d949871.png
+
+And add this two parameters in your reconnect function.
+
+https://user-images.githubusercontent.com/82621923/194988858-c60b3084-7635-4e98-a315-4b92c9278039.png
+
+
+=== Connecting to Wifi
+https://user-images.githubusercontent.com/82621923/194985252-48e2f991-05a1-4f5a-8058-46e672ed3144.png
+
+Make sure to use a _Serial.begin_ number that matches with your board. (common values: 9600, 115200...)
+
+The _setup_wifi_ line calls the function to establish the wifi connection (there is nothing to change here).
+
+https://user-images.githubusercontent.com/82621923/194985950-7108c04c-13da-40dc-b0b1-94e57b75531a.png
+
+After connect to Wifi, the code goes to the loop function, which is pretty simple:
+
+The _reconnect_ function only occurs if your ESP and Broker lost their connection.
+
+https://user-images.githubusercontent.com/82621923/194989234-9ba13a74-4ec1-4caf-86f0-7eafefd68a2d.png
+
+    This code is only for subscribe, so you just need to add the topic that exists instead of _subsLDRValue_.
+
+https://user-images.githubusercontent.com/82621923/194987273-eb82990c-b099-4345-b72c-3903ce1bc5fd.png
+
+The _reconnect_ function is a loop trying to connect your ESP to your broker.
+
+If the connection is successful, the code return to main loop. If dont, the code keeps triyng every 3 seconds.
+
+That two commented lines are a publish (not used here) and subscribe function that occurs in the moment of the connection. Its very useful.
+
+https://user-images.githubusercontent.com/82621923/194990193-466eef86-4035-49c9-8c2a-aa9bd71395a2.png
+
+### The full code:
+  #include <ESP8266WiFi.h>
+  #include <PubSubClient.h>
+  
+  unsigned long previousMillis = 0;
+  const long interval = 1000;
+  
+  #define ssid "your_wifi_ssid" 
+  #define password "yout_wifi_password"
+  #define mqttClient "your_mqtt_client_name"
+  #define serverIP "your_broker_IPV4_IP"
+  //#define mqtt_user ""
+  //#define mqtt_password ""
+  //=========================================================================================
+  #define CHOOSE_A_NAME "your_sub_topic"
+  //=========================================================================================
+  unsigned long current_time;
+  unsigned long last_run = 0;
+  WiFiClient espClient;
+  PubSubClient client(espClient);
+  //=========================================================================================
+  void callback(char* topic, byte* payload, unsigned int length) {
+    Serial.print("Message arrived [");
+    Serial.print(topic);
+    Serial.print("] ");
+    for (int i=0;i<length;i++) {
+      Serial.print((char)payload[i]);
+    }
+    Serial.println();
+  }
+  //=========================================================================================
+  void reconnect() {
+    while (!client.connected()) {
+      Serial.print("Trying to connect to MQTT Broker... ");
+      if (client.connect(mqttClient)) {
+        Serial.println("connected");
+        
+        //client.publish("Yout_topic","yout_message");
+        //client.subscribe("yout_topic");
+        
+      } else {
+        Serial.print("connection failed, rc=");
+        Serial.print(client.state());
+        Serial.println(" try again in 3 seconds");
+        
+        // Wait 5 seconds before retrying
+        delay(3000);
+      }
+    }
+  }
+  //=========================================================================================
+  void setup_wifi() {
+    delay(10);
+    Serial.println();
+    Serial.print("Connecting to ");
+    Serial.println(ssid);
+    WiFi.begin(ssid, password);
+    while (WiFi.status() != WL_CONNECTED) {
+      delay(500);
+      Serial.print(".");
+    }
+    Serial.println("");
+    Serial.println("WiFi connected");
+    Serial.println("IP address: ");
+    Serial.println(WiFi.localIP());
+  }
+  //=========================================================================================
+  void setup()
+  {
+    Serial.begin(57600);
+    client.setServer(serverIP, 1883);
+    client.setCallback(callback);
+    setup_wifi();
+    delay(1500);
+  }
+  //=========================================================================================
+  void loop()
+  {
+    if (!client.connected()) {
+      reconnect();   
+    }
+    client.loop();  
+    current_time = millis();
+    
+    client.subscribe(CHOOSE_A_NAME);
+  }
+  
