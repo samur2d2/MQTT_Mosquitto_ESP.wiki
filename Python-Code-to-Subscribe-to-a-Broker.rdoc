@@ -1,0 +1,54 @@
+== Python Code to subscribe to a Broker
+=== First of all, install the library
+Open your terminal and type:
+  pip install paho-mqtt
+Now you can import this library without any issues.
+
+https://user-images.githubusercontent.com/82621923/195003674-c2de887f-dc6a-4fbf-ba26-038e261a191f.png
+
+=== Defines.
+https://user-images.githubusercontent.com/82621923/195003792-11b2e508-38c8-470c-91f3-5cda799b2488.png
+
+Just insert your broker IP, client name and topic name correctly. The client name need to be UNIQUE.
+
+=== Main program.
+https://user-images.githubusercontent.com/82621923/195004282-30312a44-f6b2-4eea-980c-99235b18c117.png
+
+The program is very simple. There is no configuration to be change on the main loop.
+
+When a messagem is recieved, the on_message function print the message.
+
+https://user-images.githubusercontent.com/82621923/195004415-79300398-aee8-484b-988c-4deeb9cca154.png
+
+== Full Code
+    import paho.mqtt.client as mqtt
+    import sys
+
+    Broker = "your_broker_ipv4_IP"
+    PortaBroker = 1883
+    KeepAliveBroker = 60
+    topic = "your_topic_name" 
+
+    def on_connect(client, userdata, flags, rc):
+        print("[STATUS] Connectiong to Broker.")
+    
+        #faz subscribe automatico no topico
+        client.subscribe(topic)
+    
+    #Callback - mensagem recebida do broker
+    def on_message(client, userdata, msg):
+        msgRecieved = str(msg.payload)
+        
+        print("Message from "+msg.topic+": "+msgRecieved)
+        
+    #programa principal:
+    try:
+        print("[STATUS] Starting MQTT...")
+        client = mqtt.Client()
+        client.on_connect = on_connect
+        client.on_message = on_message
+
+        client.connect(Broker, PortaBroker, KeepAliveBroker)
+        client.loop_forever()
+    except KeyboardInterrupt:
+        sys.exit(0)
