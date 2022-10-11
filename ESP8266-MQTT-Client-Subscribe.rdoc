@@ -14,7 +14,7 @@ https://user-images.githubusercontent.com/82621923/194981843-0beca3f0-9348-46f9-
 
 And search for _PubSubClient_. Scroll the page to find _MQTTPubSubClient Generic_.
 
-https://user-images.githubusercontent.com/82621923/194982257-179b82b3-fdbf-43e9-853f-cdc2680f282d.png
+https://user-images.githubusercontent.com/82621923/195187677-1360a2ff-9e2f-444e-81db-ec081af0d675.png
 
 === Defines.
 https://user-images.githubusercontent.com/82621923/194995660-138b367a-0d61-41f3-a215-aa10959f2433.png
