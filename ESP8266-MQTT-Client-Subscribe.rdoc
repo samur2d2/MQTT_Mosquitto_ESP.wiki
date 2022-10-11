@@ -17,7 +17,7 @@ And search for _PubSubClient_. Scroll the page to find _MQTTPubSubClient Generic
 https://user-images.githubusercontent.com/82621923/194982257-179b82b3-fdbf-43e9-853f-cdc2680f282d.png
 
 === Defines.
-https://user-images.githubusercontent.com/82621923/194983812-612c7f88-ca2e-4fa2-aa3d-cd8dd72c2962.png
+https://user-images.githubusercontent.com/82621923/194995660-138b367a-0d61-41f3-a215-aa10959f2433.png
 
 For _mqttClient_, choose a name to represent your ESP. Remember this name because it could not be used in other ESP.
 
@@ -41,7 +41,6 @@ And add this two parameters in your reconnect function.
 
 https://user-images.githubusercontent.com/82621923/194988858-c60b3084-7635-4e98-a315-4b92c9278039.png
 
-
 === Connecting to Wifi
 https://user-images.githubusercontent.com/82621923/194985252-48e2f991-05a1-4f5a-8058-46e672ed3144.png
 
@@ -59,9 +58,9 @@ The _reconnect_ function only occurs if your ESP and Broker lost their connectio
 
 https://user-images.githubusercontent.com/82621923/194989234-9ba13a74-4ec1-4caf-86f0-7eafefd68a2d.png
 
-    This code is only for subscribe, so you just need to add the topic that exists instead of _subsLDRValue_.
+  This code is only for subscribe, so you just need to add the topic that exists instead of _subsLDRValue_.
 
-https://user-images.githubusercontent.com/82621923/194987273-eb82990c-b099-4345-b72c-3903ce1bc5fd.png
+https://user-images.githubusercontent.com/82621923/194996323-8df3ad57-1042-46fb-8bb2-f35c68f8e806.png
 
 The _reconnect_ function is a loop trying to connect your ESP to your broker.
 
@@ -71,23 +70,23 @@ That two commented lines are a publish (not used here) and subscribe function th
 
 https://user-images.githubusercontent.com/82621923/194990193-466eef86-4035-49c9-8c2a-aa9bd71395a2.png
 
-### The full code:
+=== The full code:
   #include <ESP8266WiFi.h>
   #include <PubSubClient.h>
-  
+  //=========================================================================================
   unsigned long previousMillis = 0;
   const long interval = 1000;
-  
+  //=========================================================================================
   #define ssid "your_wifi_ssid" 
-  #define password "yout_wifi_password"
-  #define mqttClient "your_mqtt_client_name"
-  #define serverIP "your_broker_IPV4_IP"
+  #define password "your_wifi_password"
+  #define mqttClient "your_client_name"
+  #define serverIP "your_broker_ipv4_IP"
+  #define port 1883
   //#define mqtt_user ""
   //#define mqtt_password ""
   //=========================================================================================
-  #define CHOOSE_A_NAME "your_sub_topic"
+  #define yourSubTopic "yourSubTopic"
   //=========================================================================================
-  unsigned long current_time;
   unsigned long last_run = 0;
   WiFiClient espClient;
   PubSubClient client(espClient);
@@ -107,16 +106,13 @@ https://user-images.githubusercontent.com/82621923/194990193-466eef86-4035-49c9-
       Serial.print("Trying to connect to MQTT Broker... ");
       if (client.connect(mqttClient)) {
         Serial.println("connected");
-        
         //client.publish("Yout_topic","yout_message");
         //client.subscribe("yout_topic");
-        
       } else {
         Serial.print("connection failed, rc=");
         Serial.print(client.state());
         Serial.println(" try again in 3 seconds");
-        
-        // Wait 5 seconds before retrying
+        // Wait 3 seconds before retrying
         delay(3000);
       }
     }
@@ -141,10 +137,10 @@ https://user-images.githubusercontent.com/82621923/194990193-466eef86-4035-49c9-
   void setup()
   {
     Serial.begin(57600);
-    client.setServer(serverIP, 1883);
+    client.setServer(serverIP, port);
     client.setCallback(callback);
     setup_wifi();
-    delay(1500);
+    delay(1000);
   }
   //=========================================================================================
   void loop()
@@ -153,8 +149,5 @@ https://user-images.githubusercontent.com/82621923/194990193-466eef86-4035-49c9-
       reconnect();   
     }
     client.loop();  
-    current_time = millis();
-    
-    client.subscribe(CHOOSE_A_NAME);
+    client.subscribe(yourSubTopic);
   }
-  
