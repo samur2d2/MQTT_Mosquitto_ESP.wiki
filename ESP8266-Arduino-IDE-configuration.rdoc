@@ -6,9 +6,9 @@
 https://user-images.githubusercontent.com/82621923/194939084-68c48ecc-c545-470e-8a7f-acc6b2cb5f15.png
 
 ===  3. On the Addicional URL.
-For ESP8266, paste "http://arduino.esp8266.com/stable/package_esp8266com_index.json".
+For ESP8266, paste "ht.tp://arduino.esp8266.com/stable/package_esp8266com_index.json". (need to remove the dot at ht.tp)
 
-For ESP32, paste "https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json".
+For ESP32, paste "ht.tps://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json". (need to remove the dot at ht.tp)
 
 If you also want to add the ESP32 package, just separate them by using a comma.
 
