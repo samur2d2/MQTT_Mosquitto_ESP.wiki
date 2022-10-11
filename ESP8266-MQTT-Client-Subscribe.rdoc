@@ -12,7 +12,7 @@ Just to be safety, make sure that both of the libraries are correctly intalled b
 
 https://user-images.githubusercontent.com/82621923/194981843-0beca3f0-9348-46f9-811b-8d833211ffa7.png
 
-And search for _PubSubClient_. Scroll the page to find _MQTTPubSubClient Generic_.
+And search for _PubSubClient_. Scroll the page to find PubSubClient.
 
 https://user-images.githubusercontent.com/82621923/195187677-1360a2ff-9e2f-444e-81db-ec081af0d675.png
 
