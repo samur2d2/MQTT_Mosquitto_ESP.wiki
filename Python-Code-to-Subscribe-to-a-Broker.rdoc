@@ -30,7 +30,7 @@ https://user-images.githubusercontent.com/82621923/195004415-79300398-aee8-484b-
     topic = "your_topic_name" 
 
     def on_connect(client, userdata, flags, rc):
-        print("[STATUS] Connectiong to Broker.")
+        print("[STATUS] Connecting to Broker.")
     
         #faz subscribe automatico no topico
         client.subscribe(topic)
