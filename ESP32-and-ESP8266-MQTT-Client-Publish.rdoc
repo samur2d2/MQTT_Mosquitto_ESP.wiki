@@ -97,10 +97,11 @@ Inside the If you update your last_send, read the value on A0 pin, convert this 
   //=========================================================================================
   #define timeBTWsend 3000
   //=========================================================================================
-  #define yourSubTopic "ldrValue"
+  #define yourSubTopic "yourTopicName"
   //=========================================================================================
-  int sensorValue = 0;
-  String ldrValue = "";
+  //int sensorValue = 0;
+  //String ldrValue = "";
+  String msg = "hello world";
   //=========================================================================================
   unsigned long current_time;
   unsigned long last_send = 0;
@@ -124,7 +125,8 @@ Inside the If you update your last_send, read the value on A0 pin, convert this 
         Serial.println("connected");
         
         client.publish(yourSubTopic, ldrValue.c_str());
-        
+        Serial.print("Sent: ");
+        Serial.print(msg);
         //client.subscribe("yout_topic");
       } else {
         Serial.print("connection failed, rc=");
@@ -160,7 +162,7 @@ Inside the If you update your last_send, read the value on A0 pin, convert this 
     setup_wifi();
     delay(1500);
     //sensorValue = analogRead(A0);
-    ldrValue = String(sensorValue);
+    //ldrValue = String(sensorValue);
   }
   //=========================================================================================
   void loop()
@@ -175,7 +177,6 @@ Inside the If you update your last_send, read the value on A0 pin, convert this 
       last_send = current_time;
       //sensorValue = analogRead(A0);
       //ldrValue = String(sensorValue);
-      String msg = "hello world";
       client.publish(yourSubTopic, msg.c_str());
     }
   }
