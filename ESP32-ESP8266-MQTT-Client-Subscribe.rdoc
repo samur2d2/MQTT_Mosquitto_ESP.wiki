@@ -79,7 +79,6 @@ https://user-images.githubusercontent.com/82621923/194990193-466eef86-4035-49c9-
   #include <PubSubClient.h>
   //=========================================================================================
   unsigned long previousMillis = 0;
-  const long interval = 1000;
   //=========================================================================================
   #define ssid "your_wifi_ssid" 
   #define password "your_wifi_password"
