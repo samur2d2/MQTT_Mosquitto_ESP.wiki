@@ -85,7 +85,7 @@ Inside the If you update your last_send, read the value on A0 pin, convert this 
   #include <PubSubClient.h>
   //=========================================================================================
   unsigned long previousMillis = 0;
-  const long interval = 1000;
+  #define timeBTWsend 3000
   //=========================================================================================
   #define ssid "your_wifi_ssid" 
   #define password "your_wifi_password"
@@ -94,8 +94,6 @@ Inside the If you update your last_send, read the value on A0 pin, convert this 
   #define port 1883
   //#define mqtt_user ""
   //#define mqtt_password ""
-  //=========================================================================================
-  #define timeBTWsend 3000
   //=========================================================================================
   #define yourSubTopic "yourTopicName"
   //=========================================================================================
@@ -179,6 +177,6 @@ Inside the If you update your last_send, read the value on A0 pin, convert this 
       //ldrValue = String(sensorValue);
       client.publish(yourSubTopic, msg.c_str());
       Serial.print("Sent: ");
-      Serial.print(msg);
+      Serial.println(msg);
     }
   }
