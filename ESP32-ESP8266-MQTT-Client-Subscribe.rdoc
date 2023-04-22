@@ -100,9 +100,9 @@ https://user-images.githubusercontent.com/82621923/194990193-466eef86-4035-49c9-
     Serial.print(topic);
     Serial.print("] ");
     for (int i=0;i<length;i++) {
-      Serial.print((char)payload[i]);
+      mensagemRecebida += (char)payload[i];
     }
-    Serial.println();
+    Serial.println(mensagemRecebida);
   }
   //=========================================================================================
   void reconnect() {
