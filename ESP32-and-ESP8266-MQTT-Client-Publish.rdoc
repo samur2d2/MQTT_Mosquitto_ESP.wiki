@@ -124,7 +124,8 @@ Inside the If you update your last_send, read the value on A0 pin, convert this 
       if (client.connect(mqttClient)) {
         Serial.println("connected");
         
-        client.publish(yourSubTopic, ldrValue.c_str());
+        //client.publish(yourSubTopic, ldrValue.c_str());
+        client.publish(yourSubTopic, msg.c_str());
         Serial.print("Sent: ");
         Serial.print(msg);
         //client.subscribe("yout_topic");
